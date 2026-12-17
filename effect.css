@@ -1,0 +1,24 @@
+/* Grid Switch v1.0.0 - sq-assets/grid-switch */
+.kv-gs-section{position:relative}
+.kv-gs{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--gs-bg,#111)}
+.kv-gs-section .content-wrapper{position:relative;z-index:1;pointer-events:none}
+.kv-gs-section .fe-block:not(.kv-gs-host){pointer-events:auto}
+.kv-gs-cols{position:absolute;left:50%;top:50%;width:var(--gs-w,120%);display:flex;gap:var(--gs-gap,0px);transform:translate(-50%,-50%)}
+.kv-gs-col{flex:1;display:flex;flex-direction:column;gap:var(--gs-gap,0px);will-change:transform}
+.kv-gs-item{position:relative;aspect-ratio:var(--gs-ratio,1);cursor:pointer}
+.kv-gs-img{position:absolute;inset:0;background:center/cover no-repeat #222}
+.kv-gs-open{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;cursor:pointer}
+.kv-gs-stage{position:fixed;inset:0;z-index:99999;visibility:hidden}
+.kv-gs-stage.on{visibility:visible}
+.kv-gs-dim{position:absolute;inset:0;background:var(--gs-bg,#111);opacity:0}
+.kv-gs-hero{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;z-index:1}
+.kv-gs-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--gs-shade,.25))}
+.kv-gs-title{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.kv-gs-title a{pointer-events:auto;color:#fff!important;text-decoration:none!important;font-family:var(--heading-font-font-family,inherit);font-weight:var(--heading-font-font-weight,700);font-size:clamp(2.5rem,7vw,7rem);line-height:1;text-transform:uppercase;text-align:center;padding:0 5vw;opacity:0}
+.kv-gs-close{position:absolute!important;top:24px;right:24px;z-index:3;opacity:0;cursor:pointer}
+.kv-gs-strip{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;display:flex;justify-content:center;gap:6px}
+.kv-gs-thumb{position:relative;flex:0 1 var(--gs-thumb,64px);min-width:0;aspect-ratio:var(--gs-ratio,1);padding:0;border:0;background:none;cursor:pointer}
+.kv-gs-thumb .kv-gs-img{border-radius:4px}
+.kv-gs-thumb::after{content:"";position:absolute;inset:0;z-index:1;border:2px solid transparent;border-radius:4px;transition:border-color .3s}
+.kv-gs-thumb.active::after{border-color:var(--gs-accent,hsl(var(--accent-hsl,16,100%,56%)))}
+.kv-gs-thumb:hover .kv-gs-img{filter:brightness(1.15)}
