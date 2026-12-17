@@ -9,8 +9,8 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 **Footer** (Settings → Developer Tools → Code Injection → Footer):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.0/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.0/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.1/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.1/effect.js"></script>
 ```
 
 **Code Block** (anywhere in the section, which should be full-screen height):

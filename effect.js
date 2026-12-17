@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.0 - sq-assets/grid-switch */
+/* Grid Switch v1.2.1 - sq-assets/grid-switch */
 (function(){
 const GSAP='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
 const BTN='sqs-block-button-element sqs-block-button-element--medium sqs-button-element--primary';
@@ -25,14 +25,23 @@ function init(host){
   const holdOn=d.hold!=='off', gap=+(d.holdGap||24);
   const held=holdOn?[...sec.querySelectorAll('.fe-block')].filter(b=>b!==host.closest('.fe-block')):[];
   function hold(){
-    const R=sec.getBoundingClientRect(), bh=open.offsetHeight;
+    const R=sec.getBoundingClientRect(), bh=open.offsetHeight, m=24;
+    // the screen area below a fixed or sticky header
+    const hd=document.querySelector('#header');
+    const y0=hd&&/fixed|sticky/.test(getComputedStyle(hd).position)?Math.max(0,hd.getBoundingClientRect().bottom):0;
+    const vh=innerHeight-y0;
     let top=Infinity,bot=-Infinity;
     held.forEach(b=>{const r=b.getBoundingClientRect(),y=r.top-(b._gy||0);top=Math.min(top,y);bot=Math.max(bot,y+r.height)});
-    const has=top<Infinity, gh=has?bot-top+gap+bh:bh;
-    let want=holdOn?(innerHeight-gh)/2:R.top+(R.height-gh)/2;
+    const tH=top<Infinity?bot-top:0;
+    let want,bc;
+    if(!holdOn){want=R.top+(R.height-bh)/2;bc=bh/2}
+    else if(tH+gap+bh<=vh-2*m){want=y0+(vh-tH-gap-bh)/2;bc=tH+(tH?gap:0)+bh/2}
+    // too tall to stack: centre the title and keep the button near the bottom of the screen
+    else{want=y0+(vh-tH)/2;bc=Math.min(tH+gap+bh/2,innerHeight-m-bh/2-want)}
+    const gh=Math.max(tH,bc+bh/2);
     want=Math.max(R.top,Math.min(want,R.bottom-gh));
-    if(has){const dy=want-top;held.forEach(b=>{b._gy=dy;b.style.transform=`translateY(${dy}px)`})}
-    open.style.top=(want-R.top+gh-bh/2)+'px';
+    if(tH){const dy=want-top;held.forEach(b=>{b._gy=dy;b.style.transform=`translateY(${dy}px)`})}
+    open.style.top=(want-R.top+bc)+'px';
   }
 
   let items=[],thumbs=[],cols=[],tiles=[],nC,nR,tw,th,S,mob,cur=0,h=0,target=null,isOpen=0,busy=0;
