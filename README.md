@@ -1,6 +1,6 @@
 # Grid Switch
 
-For Squarespace 7.1 (Fluid Engine). A full-bleed section of image tiles with a button in the middle. Clicking the button, or any tile, sends every tile flying into a thumbnail strip, and the chosen image fills the screen with its title. Clicking a thumbnail shows that image. Close (or Esc) sends the tiles back.
+For Squarespace 7.1 (Fluid Engine). A full-bleed section of image tiles with a button in the middle. Clicking the button, or any tile, dives into the grid: it zooms in while alternate columns slide past each other, until one image fills the screen. Its title then slides up and a thumbnail strip rises in. Clicking a thumbnail wipes to that image. Close (or Esc) zooms back out to the grid.
 
 Images come from a blog or portfolio collection. It uses each post's thumbnail and title.
 
@@ -9,8 +9,8 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 **Footer** (Settings → Developer Tools → Code Injection → Footer):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.0.0/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.0.0/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.1.0/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.1.0/effect.js"></script>
 ```
 
 **Code Block** (anywhere in the section, which should be full-screen height):
@@ -26,17 +26,18 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 | `data-collection` | Blog or portfolio address (`/portfolio`) |
 | `data-max` | Most images to use |
 | `data-cols`, `data-cols-mobile` | Columns (6 / 3) |
-| `data-rows` | Rows (4) |
-| `data-ratio` | Tile shape, e.g. `1` or `4/5` |
+| `data-across`, `data-across-mobile` | How many tiles fit across the screen at rest (5 / 2.5) |
+| `data-rows` | Minimum rows (7). More are added if the section needs them |
 | `data-gap` | Space between tiles in px (0) |
-| `data-width` | Grid width as % of the section (120) |
-| `data-parallax` | How far columns drift on scroll in px (80, 0 = off) |
-| `data-speed` | Fly time in seconds (1.2) |
+| `data-parallax` | How far columns drift on scroll in px (60, 0 = off) |
+| `data-speed` | Zoom time in seconds (1.6) |
 | `data-button`, `data-close` | Button text ("Click me" / "Close me") |
 | `data-title="off"`, `data-link="off"` | Hide the title / stop it linking to the post |
 | `data-thumb` | Thumbnail size in px (64) |
 | `data-accent` | Active thumbnail outline colour (your site accent) |
 | `data-bg` | Background colour (#111) |
-| `data-shade` | Darkening over the big image, 0–1 (.25) |
+| `data-shade` | Darkening over the big image, 0–1 (.2) |
+
+Tiles are shaped like half the screen (the full screen on phones), so the zoom lands exactly on one image. The section is at least full-screen height.
 
 The buttons use your site's primary button style. While Edit is open the block shows a placeholder.
