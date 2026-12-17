@@ -9,8 +9,8 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 **Footer** (Settings → Developer Tools → Code Injection → Footer):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.1.0/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.1.0/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.0/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.0/effect.js"></script>
 ```
 
 **Code Block** (anywhere in the section, which should be full-screen height):
@@ -31,6 +31,8 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 | `data-gap` | Space between tiles in px (0) |
 | `data-parallax` | How far columns drift on scroll in px (60, 0 = off) |
 | `data-speed` | Zoom time in seconds (1.6) |
+| `data-hold` | `on` (default) = the section's own blocks (e.g. a title) and the button stay in the middle of the screen as you scroll through the section; `off` = button sits in the section's centre |
+| `data-hold-gap` | Space between your blocks and the button in px (24) |
 | `data-button`, `data-close` | Button text ("Click me" / "Close me") |
 | `data-title="off"`, `data-link="off"` | Hide the title / stop it linking to the post |
 | `data-thumb` | Thumbnail size in px (64) |

@@ -1,4 +1,4 @@
-/* Grid Switch v1.1.0 - sq-assets/grid-switch */
+/* Grid Switch v1.2.0 - sq-assets/grid-switch */
 (function(){
 const GSAP='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
 const BTN='sqs-block-button-element sqs-block-button-element--medium sqs-button-element--primary';
@@ -21,6 +21,19 @@ function init(host){
   const ta=mk('a','',mk('div','kv-gs-title',stage)), tspan=mk('span','',ta);
   const close=mk('button','kv-gs-close '+BTN,stage); close.textContent=d.close||'Close me';
   const strip=mk('div','kv-gs-strip',stage);
+  // hold the section's own blocks (e.g. a title) and the button in the middle of the screen
+  const holdOn=d.hold!=='off', gap=+(d.holdGap||24);
+  const held=holdOn?[...sec.querySelectorAll('.fe-block')].filter(b=>b!==host.closest('.fe-block')):[];
+  function hold(){
+    const R=sec.getBoundingClientRect(), bh=open.offsetHeight;
+    let top=Infinity,bot=-Infinity;
+    held.forEach(b=>{const r=b.getBoundingClientRect(),y=r.top-(b._gy||0);top=Math.min(top,y);bot=Math.max(bot,y+r.height)});
+    const has=top<Infinity, gh=has?bot-top+gap+bh:bh;
+    let want=holdOn?(innerHeight-gh)/2:R.top+(R.height-gh)/2;
+    want=Math.max(R.top,Math.min(want,R.bottom-gh));
+    if(has){const dy=want-top;held.forEach(b=>{b._gy=dy;b.style.transform=`translateY(${dy}px)`})}
+    open.style.top=(want-R.top+gh-bh/2)+'px';
+  }
 
   let items=[],thumbs=[],cols=[],tiles=[],nC,nR,tw,th,S,mob,cur=0,h=0,target=null,isOpen=0,busy=0;
   const big=i=>items[i].img+'?format=2500w';
@@ -41,7 +54,7 @@ function init(host){
       const t={el,im,c,r,k}; el.onclick=()=>go(t); tiles.push(t);
     }
     gsap.set(wrap,{xPercent:-50,yPercent:-50,x:0,scale:S});
-    rest(true);
+    rest(true);hold();
   }
   const restY=k=>{const R=sec.getBoundingClientRect();return (k%2?1:-1)*((R.top+R.height/2-innerHeight/2)/innerHeight)*par};
   function rest(now){ if(isOpen)return; cols.forEach((c,k)=>now?gsap.set(c,{y:restY(k)}):0) }
@@ -52,8 +65,9 @@ function init(host){
     // the button dives to a tile far down a middle column, so the columns travel further
     t=t||tiles.find(x=>x.c===Math.floor((nC-1)/2)&&x.r===nR-3);
     target=t;
-    const top=sec.getBoundingClientRect().top;
-    if(Math.abs(top)>2){scrollTo({top:scrollY+top,behavior:'smooth'});setTimeout(dive,650)}else dive();
+    // only scroll if the section doesn't already cover the screen
+    const R=sec.getBoundingClientRect();
+    if(R.top>2||R.bottom<innerHeight-2){scrollTo({top:scrollY+R.top,behavior:'smooth'});setTimeout(dive,650)}else dive();
   }
   function dive(){
     document.documentElement.style.overflow='hidden';
@@ -109,8 +123,9 @@ function init(host){
     if(e.key==='Escape')shut();
     if(e.key==='ArrowRight')pick((cur+1)%items.length);
     if(e.key==='ArrowLeft')pick((cur-1+items.length)%items.length)});
-  addEventListener('scroll',()=>requestAnimationFrame(()=>rest(true)),{passive:true});
-  let rw=innerWidth; addEventListener('resize',()=>{if(!isOpen&&innerWidth!==rw){rw=innerWidth;build()}});
+  addEventListener('scroll',()=>requestAnimationFrame(()=>{rest(true);hold()}),{passive:true});
+  let rw=innerWidth; addEventListener('resize',()=>{if(!isOpen&&innerWidth!==rw){rw=innerWidth;build()}hold()});
+  document.fonts&&document.fonts.ready.then(hold);
 
   fetch((d.collection||'/portfolio').replace(/\/$/,'')+'?format=json').then(r=>r.json()).then(j=>{
     items=(j.items||[]).filter(i=>i.assetUrl).slice(0,+(d.max||99)).map(i=>({img:i.assetUrl,title:i.title,link:i.fullUrl}));

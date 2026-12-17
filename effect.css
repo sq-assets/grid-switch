@@ -1,13 +1,13 @@
-/* Grid Switch v1.1.0 - sq-assets/grid-switch */
+/* Grid Switch v1.2.0 - sq-assets/grid-switch */
 .kv-gs-section{position:relative;min-height:100vh}
 .kv-gs{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--gs-bg,#111)}
 .kv-gs-section .content-wrapper{position:relative;z-index:1;pointer-events:none}
-.kv-gs-section .fe-block:not(.kv-gs-host){pointer-events:auto}
+.kv-gs-section .fe-block:not(.kv-gs-host){pointer-events:auto;will-change:transform}
 .kv-gs-cols{position:absolute;left:50%;top:50%;display:flex;gap:var(--gs-gap,0px);will-change:transform}
 .kv-gs-col{display:flex;flex-direction:column;gap:var(--gs-gap,0px);will-change:transform}
 .kv-gs-tile{position:relative;width:var(--tw);height:var(--th);overflow:hidden;cursor:pointer;flex:none}
 .kv-gs-img{position:absolute;inset:0;background:center/cover no-repeat #222}
-.kv-gs-open{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;cursor:pointer}
+.kv-gs-open{position:absolute!important;left:50%;top:50%;margin:0!important;transform:translate(-50%,-50%);z-index:2;cursor:pointer}
 .kv-gs-stage{position:fixed;inset:0;z-index:99999;visibility:hidden;overflow:hidden}
 .kv-gs-stage.on{visibility:visible}
 .kv-gs-hero{position:absolute;top:0;bottom:0;left:0;width:100%;background:center/cover no-repeat}
