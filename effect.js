@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.1 - sq-assets/grid-switch */
+/* Grid Switch v1.2.2 - sq-assets/grid-switch */
 (function(){
 const GSAP='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
 const BTN='sqs-block-button-element sqs-block-button-element--medium sqs-button-element--primary';
@@ -49,7 +49,7 @@ function init(host){
 
   function build(){
     mob=innerWidth<768;
-    nC=+(mob?(d.colsMobile||3):(d.cols||6));
+    nC=+(mob?(d.colsMobile||3):(d.cols||6))+2; // +1 spare column each side
     tw=mob?innerWidth:innerWidth/2; th=innerHeight;
     S=(innerWidth/(mob?acrossM:across))/tw;
     // enough rows to cover the section at rest and to fly through
@@ -71,25 +71,30 @@ function init(host){
   function go(t){
     if(busy||isOpen||!items.length)return;
     busy=isOpen=1;
-    // the button dives to a tile far down a middle column, so the columns travel further
-    t=t||tiles.find(x=>x.c===Math.floor((nC-1)/2)&&x.r===nR-3);
-    target=t;
+    target=t||null; // the button picks its tile in dive()
     // only scroll if the section doesn't already cover the screen
     const R=sec.getBoundingClientRect();
     if(R.top>2||R.bottom<innerHeight-2){scrollTo({top:scrollY+R.top,behavior:'smooth'});setTimeout(dive,650)}else dive();
   }
   function dive(){
     document.documentElement.style.overflow='hidden';
-    const t=target, R=sec.getBoundingClientRect(), Cx=R.left+R.width/2, Cy=R.top+R.height/2;
+    const R=sec.getBoundingClientRect(), Cx=R.left+R.width/2, Cy=R.top+R.height/2;
+    // the row sitting in the middle of the screen right now
+    const mid=(innerHeight/2-Cy)/th+(nR-1)/2, ok=r=>r>=1&&r<=nR-2;
+    // the button dives two rows past the middle column's centre, so the columns travel but never run out
+    if(!target){const c=Math.floor((nC-1)/2);let r=Math.round(mid)+2;if(!ok(r))r=Math.round(mid)-2;r=Math.max(1,Math.min(nR-2,r));target=tiles.find(x=>x.c===c&&x.r===r)}
+    const t=target;
     const x=innerWidth/2-Cx-(t.c-(nC-1)/2)*tw, T=innerHeight/2-Cy-(t.r-(nR-1)/2)*th;
+    // neighbouring columns slide the other way, unless that would run past their last image
+    const T2=ok(2*mid-t.r)?-T:T;
     cur=t.k; thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
     const hero=heroes[h]; hero.style.backgroundImage=`url(${big(cur)})`; gsap.set(heroes[h^1],{autoAlpha:0}); gsap.set(hero,{autoAlpha:1,zIndex:1,scale:1,clipPath:'none'});
     setTitle(cur);
     gsap.set(tspan,{yPercent:110}); gsap.set(close,{autoAlpha:0}); gsap.set(thumbs,{autoAlpha:0,y:40});
     gsap.timeline({onComplete:()=>busy=0})
-      .to(open,{autoAlpha:0,duration:.3},0)
+      .to([open,...held],{autoAlpha:0,duration:.4},0)
       .to(wrap,{scale:1,x,duration:speed,ease:'power3.inOut'},0)
-      .to(cols,{y:k=>k%2===t.c%2?T:-T,duration:speed,ease:'power3.inOut'},0)
+      .to(cols,{y:k=>k%2===t.c%2?T:T2,duration:speed,ease:'power3.inOut'},0)
       .add(()=>stage.classList.add('on'))
       .fromTo(hero,{left:(innerWidth-tw)/2,width:tw},{left:0,width:innerWidth,duration:1,ease:'power3.inOut'})
       .to(tspan,{yPercent:0,duration:1,ease:'expo.out'},'-=.35')
@@ -117,7 +122,7 @@ function init(host){
     if(busy||!isOpen)return; busy=1;
     const t=target, hero=heroes[h];
     t.im.style.backgroundImage=hero.style.backgroundImage;
-    gsap.timeline({onComplete:()=>{document.documentElement.style.overflow='';isOpen=busy=0;gsap.to(open,{autoAlpha:1,duration:.4})}})
+    gsap.timeline({onComplete:()=>{document.documentElement.style.overflow='';isOpen=busy=0;gsap.to([open,...held],{autoAlpha:1,duration:.5})}})
       .to(tspan,{yPercent:110,duration:.5,ease:'power3.in'},0)
       .to(thumbs,{autoAlpha:0,y:40,duration:.4,stagger:.015},0)
       .to(close,{autoAlpha:0,duration:.3},0)
