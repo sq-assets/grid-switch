@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.2 - sq-assets/grid-switch */
+/* Grid Switch v1.2.3 - sq-assets/grid-switch */
 .kv-gs-section{position:relative;min-height:100vh}
 .kv-gs{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--gs-bg,#111)}
 .kv-gs-section .content-wrapper{position:relative;z-index:1;pointer-events:none}

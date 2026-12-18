@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.2 - sq-assets/grid-switch */
+/* Grid Switch v1.2.3 - sq-assets/grid-switch */
 (function(){
 const GSAP='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
 const BTN='sqs-block-button-element sqs-block-button-element--medium sqs-button-element--primary';
@@ -88,6 +88,10 @@ function init(host){
     // neighbouring columns slide the other way, unless that would run past their last image
     const T2=ok(2*mid-t.r)?-T:T;
     cur=t.k; thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
+    // the overlay sits outside the section, so give the close button the open button's exact look
+    const th0=sec.getAttribute('data-section-theme'); th0&&stage.setAttribute('data-section-theme',th0);
+    const cs=getComputedStyle(open);
+    ['color','backgroundColor','borderTopColor','borderRightColor','borderBottomColor','borderLeftColor','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','borderTopStyle','borderRightStyle','borderBottomStyle','borderLeftStyle','borderRadius','fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','textTransform','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','boxShadow'].forEach(p=>close.style[p]=cs[p]);
     const hero=heroes[h]; hero.style.backgroundImage=`url(${big(cur)})`; gsap.set(heroes[h^1],{autoAlpha:0}); gsap.set(hero,{autoAlpha:1,zIndex:1,scale:1,clipPath:'none'});
     setTitle(cur);
     gsap.set(tspan,{yPercent:110}); gsap.set(close,{autoAlpha:0}); gsap.set(thumbs,{autoAlpha:0,y:40});
