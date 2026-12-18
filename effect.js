@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.3 - sq-assets/grid-switch */
+/* Grid Switch v1.3.0 - sq-assets/grid-switch */
 (function(){
 const GSAP='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
 const BTN='sqs-block-button-element sqs-block-button-element--medium sqs-button-element--primary';
@@ -50,7 +50,8 @@ function init(host){
   function build(){
     mob=innerWidth<768;
     nC=+(mob?(d.colsMobile||3):(d.cols||6))+2; // +1 spare column each side
-    tw=mob?innerWidth:innerWidth/2; th=innerHeight;
+    // phones: tiles a bit smaller than the screen, so the neighbours show as you zoom in
+    tw=mob?innerWidth*.75:innerWidth/2; th=mob?innerHeight*.6:innerHeight;
     S=(innerWidth/(mob?acrossM:across))/tw;
     // enough rows to cover the section at rest and to fly through
     nR=Math.max(+(d.rows||7),Math.ceil((sec.offsetHeight+2*par)/(th*S))+4);
@@ -100,11 +101,13 @@ function init(host){
       .to(wrap,{scale:1,x,duration:speed,ease:'power3.inOut'},0)
       .to(cols,{y:k=>k%2===t.c%2?T:T2,duration:speed,ease:'power3.inOut'},0)
       .add(()=>stage.classList.add('on'))
-      .fromTo(hero,{left:(innerWidth-tw)/2,width:tw},{left:0,width:innerWidth,duration:1,ease:'power3.inOut'})
+      .fromTo(hero,tile(),{left:0,top:0,width:innerWidth,height:innerHeight,duration:1,ease:'power3.inOut'})
       .to(tspan,{yPercent:0,duration:1,ease:'expo.out'},'-=.35')
       .to(thumbs,{autoAlpha:1,y:0,duration:.8,ease:'expo.out',stagger:.025},'<.1')
       .to(close,{autoAlpha:1,duration:.5},'<');
   }
+  // the chosen tile's box once it is zoomed in, centred on the screen
+  const tile=()=>({left:(innerWidth-tw)/2,top:(innerHeight-th)/2,width:tw,height:th});
   function setTitle(i){
     tspan.textContent=d.title==='off'?'':items[i].title||'';
     d.link==='off'?ta.removeAttribute('href'):ta.href=items[i].link;
@@ -114,7 +117,7 @@ function init(host){
     const down=i>cur; cur=i; thumbs.forEach((b,k)=>b.classList.toggle('active',k===cur));
     const a=heroes[h], b=heroes[h^=1];
     b.style.backgroundImage=`url(${big(i)})`;
-    gsap.set(a,{zIndex:0}); gsap.set(b,{zIndex:1,autoAlpha:1,left:0,width:'100%'});
+    gsap.set(a,{zIndex:0}); gsap.set(b,{zIndex:1,autoAlpha:1,left:0,top:0,width:'100%',height:'100%'});
     gsap.timeline({onComplete:()=>{gsap.set(a,{autoAlpha:0});busy=0}})
       .to(tspan,{yPercent:down?-110:110,duration:.5,ease:'power3.in'},0)
       .fromTo(b,{clipPath:down?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)',scale:1.15},{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:1.1,ease:'power3.inOut'},0)
@@ -130,7 +133,7 @@ function init(host){
       .to(tspan,{yPercent:110,duration:.5,ease:'power3.in'},0)
       .to(thumbs,{autoAlpha:0,y:40,duration:.4,stagger:.015},0)
       .to(close,{autoAlpha:0,duration:.3},0)
-      .to(hero,{left:(innerWidth-tw)/2,width:tw,scale:1,duration:.9,ease:'power3.inOut'},.3)
+      .to(hero,{...tile(),scale:1,duration:.9,ease:'power3.inOut'},.3)
       .add(()=>stage.classList.remove('on'))
       .to(wrap,{scale:S,x:0,duration:speed,ease:'power3.inOut'})
       .to(cols,{y:restY,duration:speed,ease:'power3.inOut'},'<');

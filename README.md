@@ -9,8 +9,8 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 **Footer** (Settings → Developer Tools → Code Injection → Footer):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.3/effect.css">
-<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.2.3/effect.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.3.0/effect.css">
+<script src="https://cdn.jsdelivr.net/gh/sq-assets/grid-switch@v1.3.0/effect.js"></script>
 ```
 
 **Code Block** (anywhere in the section, which should be full-screen height):
@@ -40,6 +40,6 @@ Images come from a blog or portfolio collection. It uses each post's thumbnail a
 | `data-bg` | Background colour (#111) |
 | `data-shade` | Darkening over the big image, 0–1 (.2) |
 
-Tiles are shaped like half the screen (the full screen on phones), so the zoom lands exactly on one image. The section is at least full-screen height.
+Tiles are shaped like half the screen (on phones ¾ of the width and 60% of the height), so the zoom lands on one image with its neighbours around it before it grows to full screen. On phones the thumbnail strip swipes sideways. The section is at least full-screen height.
 
 The buttons use your site's primary button style. While Edit is open the block shows a placeholder.

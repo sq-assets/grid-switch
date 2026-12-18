@@ -1,4 +1,4 @@
-/* Grid Switch v1.2.3 - sq-assets/grid-switch */
+/* Grid Switch v1.3.0 - sq-assets/grid-switch */
 .kv-gs-section{position:relative;min-height:100vh}
 .kv-gs{position:absolute;inset:0;overflow:hidden;z-index:0;background:var(--gs-bg,#111)}
 .kv-gs-section .content-wrapper{position:relative;z-index:1;pointer-events:none}
@@ -13,7 +13,7 @@
 .kv-gs-open{position:absolute!important;left:50%;top:50%;margin:0!important;transform:translate(-50%,-50%);z-index:2;cursor:pointer}
 .kv-gs-stage{position:fixed;inset:0;z-index:99999;visibility:hidden;overflow:hidden}
 .kv-gs-stage.on{visibility:visible}
-.kv-gs-hero{position:absolute;top:0;bottom:0;left:0;width:100%;background:center/cover no-repeat}
+.kv-gs-hero{position:absolute;top:0;left:0;width:100%;height:100%;background:center/cover no-repeat}
 .kv-gs-hero::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--gs-shade,.2))}
 .kv-gs-title{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .kv-gs-title a{pointer-events:auto;display:block;overflow:hidden;padding:0 5vw .08em;color:#fff!important;text-decoration:none!important;font-family:var(--heading-font-font-family,inherit);font-weight:var(--heading-font-font-weight,700);font-size:clamp(2.5rem,8vw,8.5rem);line-height:1;text-transform:uppercase;text-align:center}
@@ -23,3 +23,10 @@
 .kv-gs-thumb{flex:0 1 var(--gs-thumb,64px);min-width:0;aspect-ratio:1;padding:0;border:0;border-radius:4px;cursor:pointer;background:center/cover no-repeat #222;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s,filter .3s;filter:brightness(.75)}
 .kv-gs-thumb:hover{filter:none}
 .kv-gs-thumb.active{filter:none;box-shadow:inset 0 0 0 2px var(--gs-accent,hsl(var(--accent-hsl,16,100%,56%)))}
+/* phones: a swipeable thumbnail strip so the thumbnails stay big enough to tap */
+@media (max-width:767px){
+.kv-gs-strip{left:0;right:0;padding:0 16px;bottom:16px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.kv-gs-strip::-webkit-scrollbar{display:none}
+.kv-gs-thumb{flex:0 0 var(--gs-thumb-mobile,52px)}
+.kv-gs-close{top:16px;right:16px}
+}
